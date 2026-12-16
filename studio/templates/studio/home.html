@@ -1,0 +1,86 @@
+{% extends "studio/base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>Стрижки<br><em>с характером</em></h1>
+      <p>Классика, фейды и уход за бородой.<br>Барбершоп на Покровке, Москва.</p>
+      <a class="button" href="{% url 'book' %}">Записаться на стрижку <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-media">
+      <img src="{% static 'studio/images/hero.webp' %}" alt="Мастер БРУТ стрижёт клиента" width="1536" height="1024" fetchpriority="high">
+    </div>
+  </div>
+</section>
+{% if categories %}
+<div class="service-strip">
+  <nav class="wrap strip-inner" aria-label="Основные услуги">
+    {% for slug, label in categories %}
+      <a href="#service-{{ slug }}">{{ label }} <span aria-hidden="true">↘</span></a>
+    {% endfor %}
+  </nav>
+</div>
+{% endif %}
+
+<section class="services section-space" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="services-title">Услуги и цены</h2>
+    </div>
+    <div class="price-list">
+      {% for service in services %}
+        <article class="price-row" id="service-{{ service.slug }}">
+          <div class="price-info">
+            <h3>{{ service.name }}</h3>
+            <p>{{ service.description }}</p>
+          </div>
+          <p class="duration">{{ service.duration }} мин</p>
+          <p class="price">{{ service.price }} ₽</p>
+          <a class="row-arrow" href="{% url 'book' %}?service={{ service.pk }}" aria-label="Записаться: {{ service.name }}">↗</a>
+        </article>
+      {% empty %}
+        <p>Список услуг обновляется.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="team section-space" id="team" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="team-title">Мастера</h2>
+    </div>
+    <div class="team-grid">
+      {% for barber in barbers %}
+        <article class="barber">
+          {% with portrait=barber.portrait|stringformat:"s" %}
+            <img src="{% static 'studio/images/barber-'|add:portrait|add:'.webp' %}" alt="" width="480" height="691" loading="lazy">
+          {% endwith %}
+          <a class="barber-link" href="{% url 'book' %}?barber={{ barber.pk }}">
+            <h3>{{ barber.name }}</h3>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <p>{{ barber.specialty }}</p>
+        </article>
+      {% empty %}
+        <p>Список мастеров обновляется.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="contacts section-space" id="contacts" aria-labelledby="contacts-title">
+  <div class="wrap contacts-inner">
+    <div>
+      <h2 id="contacts-title">На Покровке</h2>
+      <p>Москва, ул. Покровка, 17</p>
+    </div>
+    <div class="contact-details">
+      <p>Ежедневно с 10:00 до 21:00</p>
+      <a href="mailto:hello@brut.example">hello@brut.example</a>
+    </div>
+    <a class="button button-dark" href="{% url 'book' %}">Выбрать время <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+{% endblock %}

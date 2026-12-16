@@ -1,0 +1,30 @@
+{% extends "studio/base.html" %}
+{% block title %}Запись на стрижку — БРУТ{% endblock %}
+{% block content %}
+<section class="booking section-space">
+  <div class="wrap booking-layout">
+    <div class="booking-intro">
+      <a class="back-link" href="{% url 'home' %}"><span aria-hidden="true">←</span> На главную</a>
+      <h1>Запись<br>на стрижку</h1>
+      <p>Москва, ул. Покровка, 17<br>Ежедневно с 10:00 до 21:00</p>
+    </div>
+    <form class="booking-form" method="post" data-slots-url="{% url 'slots' %}">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="form-grid">
+        {% for field in form %}
+          <div class="field">
+            {{ field.label_tag }}
+            {{ field }}
+            {{ field.errors }}
+          </div>
+        {% endfor %}
+      </div>
+      <p class="form-status" role="status" id="slot-status"></p>
+      <noscript><p class="form-note">Доступность времени проверяется при отправке.</p></noscript>
+      <p class="form-note">Это учебная запись. Укажите вымышленные имя и телефон.</p>
+      <button class="button button-book" type="submit">Подтвердить запись <span aria-hidden="true">↗</span></button>
+    </form>
+  </div>
+</section>
+{% endblock %}

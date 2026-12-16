@@ -1,0 +1,22 @@
+{% extends "studio/base.html" %}
+{% block title %}Вы записаны — БРУТ{% endblock %}
+{% block content %}
+<section class="booking section-space">
+  <div class="wrap booking-layout">
+    <div class="booking-intro">
+      <h1>Вы записаны</h1>
+      <p>Москва, ул. Покровка, 17</p>
+    </div>
+    <div class="booking-form confirmation">
+      <h2>Детали визита</h2>
+      <dl>
+        <div><dt>Услуга</dt><dd>{{ details.service }}</dd></div>
+        <div><dt>Мастер</dt><dd>{{ details.barber }}</dd></div>
+        <div><dt>Дата и время</dt><dd>{{ details.date }} в {{ details.time }}</dd></div>
+      </dl>
+      <p class="form-note">Демонстрационная запись сохранена.</p>
+      <a class="button" href="{% url 'home' %}">На главную <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}
