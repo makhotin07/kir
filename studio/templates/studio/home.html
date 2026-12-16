@@ -1,11 +1,23 @@
 {% extends "studio/base.html" %}
 {% load static %}
+{% block header_strip %}
+  {% if categories %}
+    <div class="service-strip">
+      <nav class="wrap strip-inner" aria-label="Основные услуги">
+        {% for slug, label in categories %}
+          <a href="#service-{{ slug }}">{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  {% endif %}
+{% endblock %}
 {% block content %}
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1>Стрижки<br><em>с характером</em></h1>
-      <p>Классика, фейды и уход за бородой.<br>Барбершоп на Покровке, Москва.</p>
+      <div class="print-rule" aria-hidden="true"></div>
+      <h1><em>Стрижки</em><br>с характером</h1>
+      <p>Классика, фейды и уход за бородой.</p>
       <a class="button" href="{% url 'book' %}">Записаться на стрижку <span aria-hidden="true">↗</span></a>
     </div>
     <div class="hero-media">
@@ -13,15 +25,13 @@
     </div>
   </div>
 </section>
-{% if categories %}
-<div class="service-strip">
-  <nav class="wrap strip-inner" aria-label="Основные услуги">
-    {% for slug, label in categories %}
-      <a href="#service-{{ slug }}">{{ label }} <span aria-hidden="true">↘</span></a>
-    {% endfor %}
-  </nav>
-</div>
-{% endif %}
+<aside class="visit-strip" aria-label="Адрес и часы работы">
+  <div class="wrap visit-inner">
+    <strong>Москва, Покровка, 17</strong>
+    <p>Ежедневно с 10:00 до 21:00</p>
+    <a class="button button-outline" href="#contacts">Как добраться <span aria-hidden="true">↘</span></a>
+  </div>
+</aside>
 
 <section class="services section-space" id="services" aria-labelledby="services-title">
   <div class="wrap">
@@ -54,14 +64,16 @@
     <div class="team-grid">
       {% for barber in barbers %}
         <article class="barber">
-          {% with portrait=barber.portrait|stringformat:"s" %}
-            <img src="{% static 'studio/images/barber-'|add:portrait|add:'.webp' %}" alt="" width="480" height="691" loading="lazy">
-          {% endwith %}
           <a class="barber-link" href="{% url 'book' %}?barber={{ barber.pk }}">
-            <h3>{{ barber.name }}</h3>
-            <span aria-hidden="true">↗</span>
+            {% with portrait=barber.portrait|stringformat:"s" %}
+              <span class="barber-portrait"><img src="{% static 'studio/images/barber-'|add:portrait|add:'.webp' %}" alt="" width="480" height="691" loading="lazy"></span>
+            {% endwith %}
+            <div class="barber-summary">
+              <h3 class="barber-name">{{ barber.name }}</h3>
+              <span class="barber-arrow" aria-hidden="true">↗</span>
+              <p class="barber-specialty">{{ barber.specialty }}</p>
+            </div>
           </a>
-          <p>{{ barber.specialty }}</p>
         </article>
       {% empty %}
         <p>Список мастеров обновляется.</p>
@@ -70,17 +82,15 @@
   </div>
 </section>
 
-<section class="contacts section-space" id="contacts" aria-labelledby="contacts-title">
+<section class="contacts" id="contacts" aria-labelledby="contacts-title">
   <div class="wrap contacts-inner">
-    <div>
+    <div class="contacts-copy">
       <h2 id="contacts-title">На Покровке</h2>
-      <p>Москва, ул. Покровка, 17</p>
-    </div>
-    <div class="contact-details">
+      <address>Москва, ул. Покровка, 17</address>
       <p>Ежедневно с 10:00 до 21:00</p>
-      <a href="mailto:hello@brut.example">hello@brut.example</a>
+      <a class="button button-dark" href="https://yandex.ru/maps/?text={{ 'Москва, ул. Покровка, 17'|urlencode }}">Открыть на карте <span aria-hidden="true">↗</span></a>
     </div>
-    <a class="button button-dark" href="{% url 'book' %}">Выбрать время <span aria-hidden="true">↗</span></a>
+    <img class="contacts-photo" src="{% static 'studio/images/interior.webp' %}" alt="Кресла и зеркала в барбершопе" width="1440" height="960" loading="lazy">
   </div>
 </section>
 {% endblock %}

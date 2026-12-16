@@ -1,3 +1,16 @@
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const sectionEntry = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("entered");
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.18 });
+
+  document.querySelectorAll(".section-head, .price-row, .barber, .contacts-photo")
+    .forEach((section) => sectionEntry.observe(section));
+}
+
 const mobileMenu = document.querySelector(".mobile-nav");
 
 mobileMenu.querySelectorAll("a").forEach((link) => {
@@ -29,7 +42,7 @@ if (form) {
     pending = undefined;
 
     if (!service.value || !barber.value || !date.value || !date.validity.valid) {
-      setPlaceholder("Выберите услугу, мастера и дату");
+      setPlaceholder("Заполните поля выше");
       status.textContent = "";
       return;
     }
